@@ -1,5 +1,6 @@
 from typing import Any
 
+from napalm.base import models
 from nornir.core.task import Result, Task
 
 from nornir_napalm.plugins.connections import CONNECTION_NAME
@@ -11,7 +12,7 @@ def napalm_validate(
     task: Task,
     src: str | None = None,
     validation_source: ValidationSourceData = None,
-) -> Result:
+) -> Result[models.ReportResult]:
     """
     Gather information with napalm and validate it:
 
@@ -27,5 +28,7 @@ def napalm_validate(
         * complies (``bool``): Whether the device complies or not
     """
     device = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
-    r = device.compliance_report(validation_file=src, validation_source=validation_source)
+    r: models.ReportResult = device.compliance_report(
+        validation_file=src, validation_source=validation_source
+    )
     return Result(host=task.host, result=r)

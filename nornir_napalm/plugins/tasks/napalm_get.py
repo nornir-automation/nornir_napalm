@@ -10,7 +10,7 @@ GetterOptionsDict = dict[str, dict[str, Any]] | None
 
 def napalm_get(
     task: Task, getters: list[str], getters_options: GetterOptionsDict = None, **kwargs: Any
-) -> Result:
+) -> Result[dict[str, Any]]:
     """
     Gather information from network devices using napalm
 
@@ -32,7 +32,7 @@ def napalm_get(
     if isinstance(getters, str):
         getters = [getters]
 
-    result = {}
+    result: dict[str, Any] = {}
     for g in getters:
         options = copy.deepcopy(kwargs)
         options.update(getters_options.get(g, {}))

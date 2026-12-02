@@ -13,7 +13,7 @@ def napalm_configure(
     replace: bool = False,
     commit_message: str | None = None,
     revert_in: int | None = None,
-) -> Result:
+) -> Result[None]:
     """
     Loads configuration into a network devices using napalm
 
