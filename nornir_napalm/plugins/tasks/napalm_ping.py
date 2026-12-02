@@ -1,3 +1,4 @@
+from napalm.base import models
 from nornir.core.task import Result, Task
 
 from nornir_napalm.plugins.connections import CONNECTION_NAME
@@ -12,7 +13,7 @@ def napalm_ping(
     size: int | None = 100,
     count: int | None = 5,
     vrf: str | None = None,
-) -> Result:
+) -> Result[models.PingResultDict]:
     """
     Executes ping on the device and returns a dictionary with the result.
 
@@ -33,7 +34,7 @@ def napalm_ping(
 
     """
     device = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
-    result = device.ping(
+    result: models.PingResultDict = device.ping(
         destination=dest,
         source=source,
         ttl=ttl,

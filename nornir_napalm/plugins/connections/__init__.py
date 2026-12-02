@@ -1,6 +1,7 @@
 from typing import Any
 
 from napalm import get_network_driver
+from napalm.base.exceptions import ModuleImportError
 from nornir.core.configuration import Config
 
 CONNECTION_NAME = "napalm"
@@ -47,6 +48,13 @@ class Napalm:
 
         if port and "port" not in parameters["optional_args"]:
             parameters["optional_args"]["port"] = port
+
+        if not platform:
+            msg = (
+                f"No platform set for host {hostname!r}: set `platform` on the host "
+                f"or in its `{CONNECTION_NAME}` connection options"
+            )
+            raise ModuleImportError(msg)
 
         network_driver = get_network_driver(platform)
         connection = network_driver(**parameters)
