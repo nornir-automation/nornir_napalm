@@ -4,8 +4,10 @@ from nornir.core.task import Result, Task
 
 from nornir_napalm.plugins.connections import CONNECTION_NAME
 
+CliResult = dict[str, str | dict[str, Any]]
 
-def napalm_cli(task: Task, commands: list[str], **kwargs: Any) -> Result:
+
+def napalm_cli(task: Task, commands: list[str], **kwargs: Any) -> Result[CliResult]:
     """
     Run commands on remote devices using napalm
 
@@ -17,5 +19,5 @@ def napalm_cli(task: Task, commands: list[str], **kwargs: Any) -> Result:
         * result (``dict``): result of the commands execution
     """
     device = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
-    result = device.cli(commands, **kwargs)
+    result: CliResult = device.cli(commands, **kwargs)
     return Result(host=task.host, result=result)

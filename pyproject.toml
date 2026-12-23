@@ -16,9 +16,9 @@ classifiers = [
 ]
 dependencies = [
     "napalm>=5,<6",
-    # allow-prereleases carried over from Poetry: the >=3.0.0a0 floor opts nornir
-    # (and only nornir) into prereleases, matching the old `allow-prereleases = true`.
-    "nornir>=3.0.0a0,<4",
+    # 3.7.0b1 is the first release where Result is generic (typed task results).
+    # The pre-release floor also opts nornir (and only nornir) into pre-releases.
+    "nornir>=3.7.0b1,<4",
 ]
 
 [project.urls]
@@ -29,7 +29,7 @@ napalm = "nornir_napalm.plugins.connections:Napalm"
 
 [dependency-groups]
 dev = [
-    "mypy==1.9.0",
+    "mypy==2.4.1",
     "ruff",
     "pytest>=9.0.3,<10",
     "nbval>=0.11.0,<0.12",
@@ -158,13 +158,17 @@ disallow_untyped_defs = true
 disallow_incomplete_defs = true
 disallow_untyped_decorators = true
 ignore_errors = false
-ignore_missing_imports = true
 strict_optional = true
 warn_unused_configs = true
 warn_unused_ignores = true
 warn_return_any = true
 warn_redundant_casts = true
 exclude = ["tests"]
+
+[[tool.mypy.overrides]]
+# napalm ships inline annotations but no py.typed marker; read them instead of skipping napalm.
+module = ["napalm", "napalm.*"]
+follow_untyped_imports = true
 
 [build-system]
 requires = ["uv_build>=0.11.0,<0.12.0"]
