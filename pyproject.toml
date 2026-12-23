@@ -1,6 +1,6 @@
 [project]
 name = "nornir_napalm"
-version = "0.6.0"
+version = "0.7.0"
 description = "NAPALM's plugins for nornir"
 authors = [{ name = "David Barroso", email = "dbarrosop@dravetech.com" }]
 license = "Apache-2.0"
@@ -13,12 +13,11 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     "napalm>=5,<6",
-    # 3.7.0b1 is the first release where Result is generic (typed task results).
-    # The pre-release floor also opts nornir (and only nornir) into pre-releases.
-    "nornir>=3.7.0b1,<4",
+    "nornir>=3.7.0,<4",
 ]
 
 [project.urls]
@@ -47,6 +46,8 @@ docs = [
 
 [tool.uv]
 default-groups = ["dev", "docs"]
+# uv ignores Python upper bounds. Newer netutils releases through 1.19.3 exclude 3.15.
+constraint-dependencies = ["netutils<1.15.2; python_version == '3.15'"]
 
 [tool.uv.build-backend]
 module-root = ""

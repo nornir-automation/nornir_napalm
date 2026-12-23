@@ -14,6 +14,9 @@ Collection of simple plugins for `nornir <https://github.com/nornir-automation/n
 Installation
 ------------
 
+Version 0.7.0 supports Python 3.10 through 3.15 and requires Nornir 3.7.0 or later
+in the 3.x series. This is the last release to support Python 3.10.
+
 .. code::
 
     pip install nornir_napalm

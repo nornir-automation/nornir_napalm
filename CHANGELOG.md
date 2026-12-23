@@ -4,22 +4,34 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
 ### Changed
 
-- **Requires nornir 3.7.0b1 or later.** The tasks now declare the type of their result
-  (`Result[...]`), which nornir 3.7 uses to type the result of `nr.run()` and `task.run()`.
-  `napalm_rollback` and `napalm_confirm_commit` return `Result[str]`, `napalm_configure`
-  returns `Result[None]`, and `napalm_ping`, `napalm_validate` and `napalm_cli` use the types
-  that napalm declares for the matching driver methods.
-- Development: mypy 1.9.0 -> 2.4.1, as recommended by nornir 3.7. mypy now reads napalm's
-  annotations (`follow_untyped_imports`) instead of skipping every module without type
-  information (`ignore_missing_imports`).
+- **Nornir 3.7.0 or later in the 3.x series is now required.** If your project pins
+  an earlier version, update the constraint to `nornir>=3.7.0,<4` and refresh your
+  lockfile. Existing inventory and synchronous task calls still work.
+  ([#127](https://github.com/nornir-automation/nornir_napalm/pull/127))
+
+### Added
+
+- Python 3.15 support. **0.7.0 is the last release of nornir_napalm to support Python 3.10.**
+  Move to Python 3.11 or later before your next upgrade.
+  ([#127](https://github.com/nornir-automation/nornir_napalm/pull/127))
+- All seven NAPALM tasks now declare their result types so editors and type checkers
+  can infer the type of `multi.result` after `nr.run()` or `task.run()`.
+  ([#126](https://github.com/nornir-automation/nornir_napalm/pull/126))
 
 ### Fixed
 
-- Opening a napalm connection for a host without a platform now raises `ModuleImportError` with a
-  message that names the host and says to set `platform`. Before, napalm raised the same
-  exception with "Please provide a valid driver name."
+- When a host has no platform, `ModuleImportError` now identifies the host and tells
+  you to set `platform` on the host or in `connection_options.napalm`.
+  ([#126](https://github.com/nornir-automation/nornir_napalm/pull/126))
+
+### Known limitation
+
+- mypy 2.4.1 infers `Any` for the results of `napalm_get`, `napalm_cli`, `napalm_ping`,
+  and `napalm_validate`. `ty` infers the declared types for all seven tasks.
 
 ## [0.6.0] - 2026-08-03
 
@@ -43,4 +55,6 @@ All notable changes to this project are documented in this file.
   Python versions.
 - Numerous transitive development dependency bumps.
 
+[Unreleased]: https://github.com/nornir-automation/nornir_napalm/compare/v0.7.0...main
+[0.7.0]: https://github.com/nornir-automation/nornir_napalm/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/nornir-automation/nornir_napalm/compare/v0.5.0...v0.6.0
