@@ -4,22 +4,30 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+**0.7.0 is the last release of nornir_napalm to support Python 3.10.** Upgrade to
+Python 3.11 or later before installing the next release.
+
+### Added
+
+- Added support for Python 3.15. The supported versions are Python 3.10 through 3.15.
+
 ### Changed
 
-- **Requires nornir 3.7.0b1 or later.** The tasks now declare the type of their result
-  (`Result[...]`), which nornir 3.7 uses to type the result of `nr.run()` and `task.run()`.
-  `napalm_rollback` and `napalm_confirm_commit` return `Result[str]`, `napalm_configure`
-  returns `Result[None]`, and `napalm_ping`, `napalm_validate` and `napalm_cli` use the types
-  that napalm declares for the matching driver methods.
-- Development: mypy 1.9.0 -> 2.4.1, as recommended by nornir 3.7. mypy now reads napalm's
-  annotations (`follow_untyped_imports`) instead of skipping every module without type
-  information (`ignore_missing_imports`).
+- **Requires [Nornir 3.7.0](https://github.com/nornir-automation/nornir/releases/tag/v3.7.0)
+  or later in the 3.x series.** You can keep your existing inventory and synchronous task calls.
+- All seven NAPALM tasks now declare their result types. For example, when you run
+  `napalm_rollback` with `nr.run()` or `task.run()`, your type checker can infer that
+  `multi.result` is a string. Check `multi.failed` first, since failures can return error text.
+  `ty` infers all seven result types. mypy 2.4.1 infers `Any` for `napalm_get`,
+  `napalm_cli`, `napalm_ping`, and `napalm_validate`.
+- Updated mypy from 1.9.0 to 2.4.1 and enabled checks against NAPALM's type annotations.
 
 ### Fixed
 
-- Opening a napalm connection for a host without a platform now raises `ModuleImportError` with a
-  message that names the host and says to set `platform`. Before, napalm raised the same
-  exception with "Please provide a valid driver name."
+- If a host has no platform, the `ModuleImportError` message now names the host and
+  explains where to set `platform` in the inventory.
 
 ## [0.6.0] - 2026-08-03
 
@@ -43,4 +51,6 @@ All notable changes to this project are documented in this file.
   Python versions.
 - Numerous transitive development dependency bumps.
 
+[Unreleased]: https://github.com/nornir-automation/nornir_napalm/compare/v0.7.0...main
+[0.7.0]: https://github.com/nornir-automation/nornir_napalm/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/nornir-automation/nornir_napalm/compare/v0.5.0...v0.6.0

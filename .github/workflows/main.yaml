@@ -24,6 +24,16 @@ jobs:
       - name: Run mypy
         run: make mypy
 
+  wheel:
+    name: Build and import wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v8.2.0
+        with:
+          python-version: "3.15"
+      - run: make wheel
+
   pytest:
     name: Testing on Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
@@ -35,6 +45,7 @@ jobs:
           - "3.12"
           - "3.13"
           - "3.14"
+          - "3.15"
     steps:
       - uses: actions/checkout@v7
       - name: Install uv
@@ -44,26 +55,9 @@ jobs:
           enable-cache: true
 
       - name: Install Dependencies
-        run: uv sync --locked
+        run: |
+          uv sync --locked
+          uv pip check
 
       - name: Run pytest
         run: make pytest
-
-#   release:
-#     name: Releasing to pypi
-#     runs-on: ubuntu-20.04
-#     steps:
-#       - uses: actions/checkout@master
-#       - name: Build
-#         uses: abatilo/actions-poetry@v1.5.0
-#         with:
-#           python_version: 3.8.0
-#           poetry_version: 1.0
-#           working_directory: .
-#           args: build
-#       - name: Publish package
-#         if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags')
-#         uses: pypa/gh-action-pypi-publish@master
-#         with:
-#           user: __token__
-#           password: ${{ secrets.pypi_password }}

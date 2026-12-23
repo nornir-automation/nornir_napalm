@@ -17,6 +17,14 @@ docker:
 	-f Dockerfile \
 	.
 
+.PHONY: wheel
+wheel:
+	uv build --clear
+	uv run --no-project --isolated --with pip sh -ec '\
+		python -m pip install dist/*.whl; \
+		python -m pip check; \
+		python -I -c "from nornir_napalm.plugins import tasks; from nornir_napalm.plugins.connections import Napalm"'
+
 .PHONY: pytest
 pytest:
 	uv run pytest --cov=nornir_napalm --cov-report=term-missing -vs ${ARGS} .
